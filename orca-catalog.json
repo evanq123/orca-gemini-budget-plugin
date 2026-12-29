@@ -1,0 +1,42 @@
+{
+  "catalogVersion": 2,
+  "name": "Gemini Budget for Orca",
+  "owner": "evanq123",
+  "plugins": [
+    {
+      "id": "evanq123.gemini-budget",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/evanq123/orca-gemini-budget-plugin.git",
+        "ref": "main"
+      },
+      "description": "Follow a Google Cloud monthly budget in Orca and optionally estimate recent Gemini chat costs.",
+      "categories": [
+        "productivity"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "df05b33dadcc7841a4137fd701493e4fd4cf5d55",
+          "contentHash": "7bf06f3dd2c10a8670ae5fb978b6a4b89179911d55aac4417a82c29d0c6a1fb3",
+          "execution": "trusted-worker",
+          "minimumOrca": "1.4.326",
+          "name": "Gemini Budget",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Gemini Budget"
+            }
+          ],
+          "capabilities": [
+            "usage:publish",
+            "usage:read",
+            "secrets:own",
+            "storage:own",
+            "settings:own"
+          ]
+        }
+      ]
+    }
+  ]
+}
