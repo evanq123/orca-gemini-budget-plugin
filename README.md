@@ -7,11 +7,24 @@ Follow a Google Cloud budget in the Gemini Budget sidebar and the desktop Usage 
 Use an **extended Orca desktop build** with the `usage:publish` and `usage:read` capabilities and host API 1.11. The manifest floor is 1.4.326. A matching version number alone does not guarantee these extensions. Earlier hosts may reject the manifest.
 
 1. Open **Settings → Plugins** and turn on plugins.
-2. Select **Add plugin → From a Git URL** and choose a trusted revision, or extract the plugin ZIP and choose **From a folder**. Select the folder containing `orca-plugin.json`.
+2. Select **Add plugin → From a Git URL** and paste `https://github.com/evanq123/orca-gemini-budget-plugin.git#main` to follow the main branch. Review the resolved commit before installing.
 3. Review the publisher, code and permissions before approving. A trusted worker runs local Node-compatible code with access to your computer. The Google Pub/Sub client ships in `dist/`. Installation requires no separate Node.js, npm, Google Cloud CLI or background service.
 4. Open **Gemini Budget** using the gauge in the sidebar.
 
-Folder installs use the key `local.gemini-budget`. Git installs use the repository owner as the publisher. Different plugin keys have separate secrets and storage. Run only one Gemini budget publisher at a time.
+## Update an installation
+
+In a terminal inside the compatible Orca desktop, run the first command for a new Git installation or the second to update an existing one.
+
+```sh
+orca plugin install evanq123/orca-gemini-budget-plugin@main
+orca plugin update evanq123.gemini-budget
+```
+
+The initial CLI install asks for approval before writing the plugin. Review the requested access and rerun the command with the exact `--approve` fingerprint Orca prints. An update from the same source with unchanged permissions can keep approval. Review the new commit before updating because this is a trusted worker. If Orca asks for fresh approval, review the changes before accepting.
+
+Use `#main` in the desktop or `@main` in the CLI to follow commits, including changes that keep the same version number. With no version tags, omitting the ref can pin a single commit. If an update reports `pinned`, install again with the explicit branch to follow it. Keep the existing installation in place so its settings and data survive.
+
+For an offline copy, extract the ZIP, select **From a folder** and choose the directory containing `orca-plugin.json`. Folder installs use the key `local.gemini-budget` and update from that folder. Git installs use `evanq123.gemini-budget`. Different keys have separate secrets and storage. Run only one Gemini budget publisher at a time.
 
 ## Connect a budget
 
