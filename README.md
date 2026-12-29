@@ -6,25 +6,25 @@ Follow a Google Cloud budget in the Gemini Budget sidebar and the desktop Usage 
 
 Use an **extended Orca desktop build** with the `usage:publish` and `usage:read` capabilities and host API 1.11. The manifest floor is 1.4.326. A matching version number alone does not guarantee these extensions. Earlier hosts may reject the manifest.
 
-1. Open **Settings → Plugins** and turn on plugins.
-2. Select **Add plugin → From a Git URL** and paste `https://github.com/evanq123/orca-gemini-budget-plugin.git#main` to follow the main branch. Review the resolved commit before installing.
-3. Review the publisher, code and permissions before approving. A trusted worker runs local Node-compatible code with access to your computer. The Google Pub/Sub client ships in `dist/`. Installation requires no separate Node.js, npm, Google Cloud CLI or background service.
-4. Open **Gemini Budget** using the gauge in the sidebar.
+1. Open **Settings → Plugins**, enable plugins and open **⋯ → Catalog sources** beside **Add plugin**.
+2. Add `https://github.com/evanq123/orca-gemini-budget-plugin.git` with the default ref. Review the source before trusting it.
+3. Find **Gemini Budget** in the **Gemini Budget for Orca** catalog. Verify the publisher, commit and permissions, then install and approve. A trusted worker runs code on your computer. The Google client is bundled. Git installs need Git on the host. No separate Node.js, npm, Google Cloud CLI or service is required.
+4. Open **Gemini Budget** using the gauge in the sidebar. Keep automatic plugin updates enabled for future releases.
 
-## Update an installation
+## Updates
 
-In a terminal inside the compatible Orca desktop, run the first command for a new Git installation or the second to update an existing one.
+Catalog installs follow versioned releases pinned by commit and content hash. Orca checks periodically and waits at least 12 hours after first seeing a custom catalog release before applying it automatically. New access or a repository change requires review. A disabled plugin or a version you rolled back from will not update automatically to that version.
+
+Alternatively, run these commands inside a compatible Orca terminal. Review each approval prompt and repeat the command with the exact fingerprint it supplies before proceeding.
 
 ```sh
-orca plugin install evanq123/orca-gemini-budget-plugin@main
-orca plugin update evanq123.gemini-budget
+orca plugin catalog add evanq123/orca-gemini-budget-plugin
+orca plugin install evanq123.gemini-budget --catalog https://github.com/evanq123/orca-gemini-budget-plugin.git
 ```
 
-The initial CLI install asks for approval before writing the plugin. Review the requested access and rerun the command with the exact `--approve` fingerprint Orca prints. An update from the same source with unchanged permissions can keep approval. Review the new commit before updating because this is a trusted worker. If Orca asks for fresh approval, review the changes before accepting.
+Direct Git and folder installations do not follow catalog auto-updates. Adding the catalog alone does not convert an existing installation. Back up settings and keep the original credential file before switching sources. Uninstalling deletes plugin data. Never run two subscribers on the same subscription.
 
-Use `#main` in the desktop or `@main` in the CLI to follow commits, including changes that keep the same version number. With no version tags, omitting the ref can pin a single commit. If an update reports `pinned`, install again with the explicit branch to follow it. Keep the existing installation in place so its settings and data survive.
-
-For an offline copy, extract the ZIP, select **From a folder** and choose the directory containing `orca-plugin.json`. Folder installs use the key `local.gemini-budget` and update from that folder. Git installs use `evanq123.gemini-budget`. Different keys have separate secrets and storage. Run only one Gemini budget publisher at a time.
+For an offline installation, download the ZIP and SHA-256 sidecar from [Releases](https://github.com/evanq123/orca-gemini-budget-plugin/releases), verify the checksum, extract into a clean directory and select **From a folder**. Folder installs use `local.gemini-budget` and have separate storage from `evanq123.gemini-budget`.
 
 ## Connect a budget
 
@@ -65,6 +65,12 @@ npm run package
 `npm run build` updates the two committed ES modules and third-party notices in `dist/`. The SDK bundle uses the Google client’s REST transport and includes its protobuf data. Tests use synthetic data and an in-memory host. They exercise the packaged client against simulated HTTP responses without making external calls.
 
 `npm run package` rebuilds and writes a deterministic ZIP and SHA-256 checksum under `artifacts/`. Extract the ZIP into a clean directory before installing from a folder. Development dependencies and test fixtures are excluded. The manual **Verify plugin** workflow checks the bundle, runs tests and compares ZIPs built in two time zones. It does not publish a release.
+
+## Publish a plugin release
+
+Bump the versions in the manifest, package and lockfile together. Commit the rebuilt worker, SDK and notices on main. Run `orca plugin release-entry .` with a compatible Orca CLI on that commit and review the output. As owner, run **Release Gemini Budget** on main with the matching `vX.Y.Z` tag and reviewed `contentHash`.
+
+The workflow runs verification, checks the tree hash, publishes the ZIP and checksum, downloads both for comparison, then commits the catalog separately. The tag identifies the plugin commit before the catalog update. Keep the earlier releases for older hosts. If publication succeeds but the catalog push fails, recover the release entry from the tagged commit and prepend it to the catalog after validation. Never move a published tag.
 
 ## License
 
