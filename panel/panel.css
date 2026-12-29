@@ -1,0 +1,194 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html.dark {
+  color-scheme: dark;
+}
+html.light {
+  color-scheme: light;
+}
+body {
+  margin: 0;
+  background: var(--orca-background);
+  color: var(--orca-foreground);
+  font: 13px/1.45 var(--orca-font-sans);
+  overflow-wrap: anywhere;
+}
+main {
+  max-width: 40rem;
+  padding: 14px;
+  margin: auto;
+}
+header,
+.actions,
+.line,
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+header,
+.line {
+  justify-content: space-between;
+}
+h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+#status {
+  font-size: 12px;
+  color: var(--orca-muted-foreground);
+}
+#project {
+  margin-top: 4px;
+  font: 12px var(--orca-font-mono);
+  color: var(--orca-muted-foreground);
+}
+p {
+  margin: 10px 0;
+}
+section,
+details {
+  border-top: 1px solid var(--orca-border);
+  padding-top: 12px;
+  margin-top: 14px;
+}
+strong {
+  font-size: 20px;
+  font-weight: 600;
+}
+#report {
+  font-variant-numeric: tabular-nums;
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  border: 0;
+  margin: 8px 0;
+  accent-color: var(--orca-foreground);
+  overflow: hidden;
+  border-radius: var(--orca-radius);
+}
+progress::-webkit-progress-bar {
+  background: var(--orca-muted);
+}
+progress::-webkit-progress-value {
+  background: var(--orca-foreground);
+}
+progress.over::-webkit-progress-value {
+  background: var(--orca-destructive);
+}
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 8px;
+  row-gap: 4px;
+  font-size: 12px;
+}
+dd {
+  margin: 0;
+  text-align: right;
+}
+dt,
+.hint,
+#repeat {
+  font-size: 12px;
+  color: var(--orca-muted-foreground);
+}
+#activity {
+  font-weight: 500;
+}
+#error,
+#warning {
+  color: var(--orca-destructive);
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--orca-border);
+  border-radius: calc(var(--orca-radius) - 2px);
+  background: transparent;
+  padding: 6px 10px;
+  min-height: 30px;
+}
+button,
+summary,
+input[type='checkbox'],
+input[type='file'] {
+  cursor: pointer;
+}
+button:hover {
+  background: var(--orca-accent);
+  color: var(--orca-accent-foreground);
+}
+button.primary {
+  background: var(--orca-primary);
+  color: var(--orca-primary-foreground);
+}
+button.danger {
+  background: var(--orca-destructive);
+  color: var(--orca-destructive-foreground);
+}
+button:disabled,
+input:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+:focus-visible {
+  outline: 2px solid var(--orca-ring);
+  outline-offset: 2px;
+}
+summary,
+button {
+  font-weight: 500;
+}
+.actions {
+  margin-top: 12px;
+}
+form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+form p {
+  margin: 0;
+}
+form p:first-child {
+  margin-top: 10px;
+}
+label {
+  display: block;
+}
+input:not([type='checkbox']) {
+  display: block;
+  margin-top: 4px;
+  width: 100%;
+  min-width: 0;
+  border-color: var(--orca-input);
+  font-size: 12px;
+}
+input[type='text'] {
+  font-family: var(--orca-font-mono);
+}
+input[type='checkbox'] {
+  min-height: auto;
+  margin: 0;
+  accent-color: var(--orca-foreground);
+}
+input::placeholder {
+  color: var(--orca-muted-foreground);
+}
+input::file-selector-button {
+  background: var(--orca-secondary);
+  color: var(--orca-secondary-foreground);
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+}

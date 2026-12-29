@@ -1,0 +1,45 @@
+{
+  "manifestVersion": 2,
+  "id": "gemini-budget",
+  "name": "Gemini Budget",
+  "description": "Follow a Google Cloud monthly budget in Orca and optionally estimate recent Gemini chat costs.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "engines": { "orca": ">=1.4.326" },
+  "execution": "trusted-worker",
+  "main": "dist/worker.mjs",
+  "capabilities": [
+    { "kind": "usage:publish" },
+    { "kind": "usage:read" },
+    { "kind": "secrets:own" },
+    { "kind": "storage:own" },
+    { "kind": "settings:own" }
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "budget",
+        "title": "Gemini Budget",
+        "icon": "gauge",
+        "entry": "panel/index.html",
+        "ui": "html"
+      }
+    ],
+    "settings": [
+      {
+        "key": "enabled",
+        "title": "Receive budget reports",
+        "description": "Connect a dedicated Pub/Sub subscription in the Gemini Budget panel first. Pausing keeps the credential and last report.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "trackActivity",
+        "title": "Estimate new Gemini API chat activity",
+        "description": "Read local token counts and step sizes after connecting. Estimates stay separate from billing. Changing the authentication source turns this off.",
+        "type": "boolean",
+        "default": false
+      }
+    ]
+  }
+}

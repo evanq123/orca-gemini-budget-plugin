@@ -1,0 +1,7 @@
+{
+  "singleQuote": true,
+  "semi": false,
+  "printWidth": 100,
+  "trailingComma": "none",
+  "ignorePatterns": ["artifacts/**", "dist/**", "node_modules/**", ".work/**", "package-lock.json"]
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gemini Budget</title>
+    <link rel="stylesheet" href="./panel.css" />
+    <script src="./panel.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Gemini Budget</h1>
+        <span id="status" role="status">Loading…</span>
+      </header>
+      <p id="project" hidden></p>
+      <section id="report" aria-label="Monthly report" hidden>
+        <div class="line"><strong id="cost"></strong><span id="target"></span></div>
+        <progress id="meter" aria-label="Monthly budget used" max="100"></progress>
+        <div class="line">
+          <span id="balance"></span>
+          <span id="percent"></span>
+        </div>
+        <dl>
+          <dt>Published</dt>
+          <dd id="issued"></dd>
+          <dt>Received</dt>
+          <dd id="received"></dd>
+        </dl>
+        <p id="repeat" hidden></p>
+        <p id="activity" hidden></p>
+        <p class="hint">
+          Google Cloud reports can lag behind usage. A budget does not cap spending.
+        </p>
+      </section>
+      <p id="message" hidden></p>
+      <p id="warning" role="status" hidden></p>
+      <p id="error" role="alert" hidden></p>
+      <div id="controls" hidden>
+        <div class="actions">
+          <button id="pause" type="button">Pause</button>
+          <button id="retry" type="button">Retry now</button>
+        </div>
+        <section id="estimates">
+          <label class="toggle"
+            ><input id="track" type="checkbox" /> Estimate new API chat costs</label
+          >
+          <p class="hint">
+            Reads local Gemini token counts and step sizes. Estimates stay separate from Cloud
+            Billing. Review this setting after switching accounts.
+          </p>
+        </section>
+      </div>
+      <details id="setup" hidden>
+        <summary id="setupTitle">Connect a budget</summary>
+        <form id="config" autocomplete="off">
+          <p>
+            Use a dedicated pull subscription for a fixed monthly USD budget. Filter the budget to
+            the Gemini API and the billed project, with savings excluded.
+          </p>
+          <p class="hint">
+            Verify the project in Google Cloud. Notifications omit the project ID. This subscriber
+            acknowledges every message, including unrelated ones.
+          </p>
+          <label
+            >Billed project ID<input
+              id="projectId"
+              type="text"
+              required
+              maxlength="30"
+              placeholder="example-project"
+          /></label>
+          <label
+            >Full subscription path<input
+              id="subscription"
+              type="text"
+              required
+              maxlength="310"
+              placeholder="projects/example-project/subscriptions/budget"
+          /></label>
+          <label
+            >Billing account ID<input
+              id="billingAccount"
+              type="text"
+              required
+              maxlength="20"
+              placeholder="AAAAAA-BBBBBB-CCCCCC"
+          /></label>
+          <label
+            >Budget ID<input
+              id="budgetId"
+              type="text"
+              required
+              maxlength="128"
+              placeholder="Resource ID without the path"
+          /></label>
+          <label
+            >Subscriber credential<input
+              id="credential"
+              type="file"
+              accept=".json,application/json"
+              required
+          /></label>
+          <p class="hint">
+            Choose an impersonated ADC or service account JSON file. Only the required fields are
+            saved in Orca’s OS-protected secrets.
+          </p>
+          <p id="replace" hidden>
+            Changing the budget replaces this device’s saved report and activity.
+          </p>
+          <button id="connect" type="submit" class="primary">Connect</button>
+        </form>
+      </details>
+      <details id="remove" hidden>
+        <summary>Disconnect</summary>
+        <p>
+          Remove this device’s subscriber credential, connection, report and activity history? The
+          Google Cloud subscription will remain in place.
+        </p>
+        <div class="actions">
+          <button type="button" id="disconnect" class="danger">Remove saved data</button>
+          <button type="button" id="cancel">Cancel</button>
+        </div>
+      </details>
+      <button id="reload" type="button" hidden>Reload panel</button>
+    </main>
+  </body>
+</html>
