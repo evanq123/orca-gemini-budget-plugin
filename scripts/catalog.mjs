@@ -66,7 +66,7 @@ const entry = {
   execution: manifest.execution,
   minimumOrca: manifest.engines.orca.slice(2),
   name: manifest.name,
-  contributes: manifest.contributes.panels.map(({ name }) => ({ kind: 'panels', name })),
+  contributes: manifest.contributes.panels.map(({ title }) => ({ kind: 'panels', name: title })),
   capabilities: manifest.capabilities.map(({ kind }) => kind)
 }
 const catalog = {
